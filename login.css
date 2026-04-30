@@ -152,6 +152,91 @@ nav {
                 0 0 200px #2CE387;
 }
 
+/* Centraliza a box no meio do ecrã */
+body {
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estilo da Box Retangular */
+.login-container {
+    background-color: #ffffff;
+    padding: 40px 60px; /* Mais espaço nas laterais */
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    
+    /* Aqui definimos o formato retangular largo */
+    width: 800px; 
+    max-width: 90%; /* Responsivo para ecrãs menores que 600px */
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Inputs */
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* Botão Entrar */
+#btnentrar {
+    display: block;
+    background-color: #182439;
+    color: white;
+    padding: 15px;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    transition: background 0.3s;
+}
+
+#btnentrar:hover {
+    background-color: #34495e;
+}
+
+/* Links em linha para manter o aspeto retangular */
+.login-links {
+    display: flex;
+    justify-content: space-between; /* Um link à esquerda e outro à direita */
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.login-links a {
+    font-size: 13px;
+    color: #3498db;
+    text-decoration: none;
+}
+
+.login-links a.bold {
+    font-weight: bold;
+}
+
+.login-links a:hover {
+    text-decoration: underline;
+}
+
 /* Container de Login */
 .login-container {
     flex: 1;
@@ -162,6 +247,7 @@ nav {
     padding: 40px;
     position: relative;
 }
+
 
 .login-container h1 {
     font-size: 2.5rem;
@@ -232,7 +318,7 @@ nav {
 /* #### FOOTER #### */
 footer {
     width: 100%;
-    padding: 0vh;
+    padding: 2vh;
     margin: 0 auto;
     position: absolute;
     background-color: #182439;
