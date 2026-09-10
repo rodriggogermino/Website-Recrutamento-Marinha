@@ -11,10 +11,10 @@ body, h2, button {
     align-items: center;
     background: white;
     padding: 10px 20px;
-    border-bottom: 1px solid #ccc;
 }
 
 .logo img {
+    margin-top: 30px;
     height: 30px;
 }
 
@@ -28,7 +28,7 @@ body, h2, button {
 .menu-toggle {
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: 1.5rem; 
     cursor: pointer;
 }
 
@@ -38,7 +38,7 @@ body, h2, button {
     background: white;
     display: flex;
     gap: 15px;
-    border-bottom: 1px solid #eee;
+
 }
 
 .icon-bar button {
@@ -209,6 +209,11 @@ body {
     max-width: 1000px;
     margin: 0 auto;
     padding: 20px;
+    padding-top: 90px;
+}
+
+.hero {
+    margin-top: 0;
 }
 
 /* Hero Section */
@@ -218,14 +223,83 @@ body {
     display: block;
 }
 
+/* Ícones por baixo da hero */
+.hero-icons {
+    margin-top: 10px;
+}
+
+.hero-icons-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+/* garante que os ícones ficam todos na mesma linha e mais próximos */
+@media (max-width: 900px) {
+    .hero-icons-grid {
+        gap: 6px;
+    }
+}
+
+
+.hero-icon {
+    color: #111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 4px;
+}
+
+.hero-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    stroke-width: 2px;
+    fill: none;
+}
+
+.hero-icon:hover {
+    color: #1a2b48;
+}
+
+@media (max-width: 900px) {
+    .hero-icons-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-icons-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
 /* Icon Navigation */
 .icon-nav {
+
     display: flex;
-    gap: 20px;
-    padding: 20px 0;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 20px 0 8px;
     font-size: 1.2rem;
     color: #666;
-    border-bottom: 1px solid #eee;
+}
+
+.icon-nav i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+}
+
+.status-grid {
+    margin-top: 10px;
 }
 
 /* Status Cards */
@@ -245,6 +319,13 @@ body {
     font-size: 0.8rem;
     font-weight: bold;
     cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s ease;
+}
+
+.status-card:hover {
+    background-color: #d8dde2;
 }
 
 /* Concursos Section */
@@ -314,4 +395,154 @@ body {
     font-weight: bold;
     border-radius: 10px 0 0 10px;
     box-shadow: -2px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Download + Botão dentro do acordeão */
+.incorporacao-row {
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.incorporacao-text {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.candidatar-me-row {
+    margin-top: 0;
+    padding-top: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+/* Ajuste para alinhar topo do botão com o ficheiro */
+.incorporacao-row {
+    margin-top: 0;
+    padding-top: 0;
+    align-items: flex-start;
+}
+
+
+.candidatarBtn {
+    background: #1a2b48;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.candidatarBtn:hover {
+    background: #13203a;
+}
+
+.downloadLink {
+    color: inherit;
+    text-decoration: none;
+}
+/* Accordion abrir/fechar */
+.accordion-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.accordion-header p {
+    margin: 0;
+  
+}
+
+.accordion-arrow {
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    margin-left: 15px;
+}
+
+.accordion-item.open .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 20px;
+    font-size: 0.9rem;
+}
+
+.accordion-item.open .accordion-body {
+    max-height: 500px;
+    padding: 10px 20px 15px;
+}
+/* ==========================================================================
+   BARRA DE ÍCONES DO UTILIZADOR (SVG)
+   ========================================================================== */
+
+/* Contentor principal posicionado dentro do #rightNav */
+.user-icons-menu {
+    display: flex;
+    align-items: center;
+    gap: 14px;            /* Espaçamento uniforme entre cada ícone */
+    margin-right: 18px;    /* Separação segura antes do botão hambúrguer */
+}
+
+/* Estilização individual das ligações/âncoras dos ícones */
+.user-icons-menu a {
+    color: #111111;        /* Tom escuro neutro idêntico ao da imagem */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+/* Comportamento visual ao passar o rato (Hover) e foco */
+.user-icons-menu a:hover,
+.user-icons-menu a:focus {
+    color: #1a2b48;        /* Muda sutilmente para o azul-escuro institucional (var(--navy-blue)) */
+    transform: scale(1.08); /* Efeito suave de ampliação */
+}
+
+/* Configuração interna estrita dos elementos vetoriais SVG */
+.user-icons-menu a svg {
+    width: 22px;           /* Dimensão calibrada para manter a proporção da barra */
+    height: 22px;
+    stroke: currentColor;  /* Permite herdar a cor do link pai dinamicamente */
+    stroke-width: 1.8px;   /* Espessura equilibrada para excelente leitura e nitidez */
+    fill: none;
+}
+
+/* ==========================================================================
+   REGRAS COMPLEMENTARES DE LAYOUT DA NAV (Garantia de Alinhamento)
+   ========================================================================== */
+
+/* Ajuste no container geral da direita para que tudo corra em linha */
+#rightNav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Alinhamento nativo do ícone hambúrguer ao lado dos SVGs */
+#barsIcon {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+#barsIcon svg {
+    display: block;
 }
